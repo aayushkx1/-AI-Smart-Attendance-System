@@ -197,20 +197,27 @@ The system follows this workflow:
 6. Attendance is automatically recorded for recognized students.
 7. Attendance records can be viewed and exported through the reports section.
 
-📸 Application Screenshots
+## 📸 Application Screenshots
 
-1. Admin Dashboard
+### 1. Admin Dashboard
 
-2. Student Management
+![Admin Dashboard](screenshots/dashboard.png)
 
-3. Attendance Management
+### 2. Student Management
 
-4. Face Recognition
+![Student Management](screenshots/student-management.png)
 
-5. Attendance Reports
+### 3. Attendance Management
 
+![Attendance Management](screenshots/attendance.png)
 
+### 4. Face Recognition
 
+![Face Recognition](screenshots/face-recognition.png)
+
+### 5. Attendance Reports
+
+![Attendance Reports](screenshots/attendance-reports.png)
 
 
 🔐 Security and Privacy
