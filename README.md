@@ -1,4 +1,4 @@
-##🎓 AI Smart Attendance Monitoring System
+## 🎓 AI Smart Attendance Monitoring System
 
 An AI-powered Face Recognition Based Attendance Management System built using Python and Flask. The application automates student attendance using real-time face recognition through a webcam, reducing manual work and improving attendance management.
 
