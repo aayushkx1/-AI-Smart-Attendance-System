@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+<!-- Welcome Section -->
+{% include "dashboard/welcome_section.html" %}
+<!-- Statistics Cards -->
+{% include "dashboard/stats_cards.html" %}
+<!-- Dashboard Widgets -->
+<div class="row g-4 mt-2">
+    <!-- Weekly Attendance Chart -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fa-solid fa-chart-line text-primary me-2"></i>
+                        Weekly Attendance Overview
+                    </h5>
+                    <span class="badge bg-primary-subtle text-primary">
+                        Last 7 Days
+                    </span>
+                </div>
+                <hr>
+                <div style="height: 300px;">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Today's Attendance -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">
+                    <i class="fa-solid fa-calendar-check text-success me-2"></i>
+                    Today's Attendance
+                </h5>
+                <hr>
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="text-muted">Total Students</span>
+                    <strong>{{ total_students }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="text-muted">Present Students</span>
+                    <strong class="text-success">{{ present_today }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="text-muted">Absent Students</span>
+                    <strong class="text-danger">{{ absent_today }}</strong>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="fw-semibold">Attendance Percentage</span>
+                    <strong class="text-primary">{{ attendance_percentage }}%</strong>
+                </div>
+                <div class="progress" style="height: 12px;">
+                    <div
+                        class="progress-bar bg-success"
+                        role="progressbar"
+                        style="width: {{ attendance_percentage }}%;"
+                        aria-valuenow="{{ attendance_percentage }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+                    </div>
+                </div>
+                <p class="text-muted small mt-3 mb-0">
+                    <i class="fa-regular fa-calendar me-1"></i>
+                    {{ today_date }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Recent Attendance Records -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>
+                        Recent Attendance Records
+                    </h5>
+                    <span class="badge bg-primary">
+                        Latest 5 Records
+                    </span>
+                </div>
+                <hr>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Student ID</th>
+                                <th scope="col">Student Name</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Check-in Time</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in recent_attendance %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ record.student.student_id }}</td>
+                                <td class="fw-semibold">
+                                    {{ record.student.full_name }}
+                                </td>
+                                <td>
+                                    {{ record.date.strftime("%d %b %Y") }}
+                                </td>
+                                <td>
+                                    {{ record.check_in_time.strftime("%I:%M %p") }}
+                                </td>
+                                <td>
+                                    {% if record.status and record.status|lower == "present" %}
+                                        <span class="badge bg-success">Present</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">
+                                            {{ record.status or "Absent" }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    <i class="fa-solid fa-inbox fa-2x mb-2 d-block"></i>
+                                    No attendance records available yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Footer -->
+<footer class="text-center mt-5">
+    <hr>
+    <p class="mb-1 fw-semibold">
+        AI Smart Attendance Monitoring System
+    </p>
+    <p class="text-muted mb-1">
+        Built with Flask | MySQL | Bootstrap 5 | OpenCV
+    </p>
+    <small class="text-muted">
+        &copy; 2026 AI Smart Attendance System. All Rights Reserved.
+    </small>
+</footer>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const canvas = document.getElementById("attendanceChart");
+    if (!canvas || typeof Chart === "undefined") {
+        return;
+    }
+
+    const labels = {{ chart_labels | tojson }};
+    const values = {{ chart_values | tojson }};
+
+    new Chart(canvas, {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Present Students",
+                data: values,
+                backgroundColor: "rgba(54, 162, 235, 0.65)",
+                borderColor: "rgba(54, 162, 235, 1)",
+                borderWidth: 1,
+                borderRadius: 6,
+                maxBarThickness: 45
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: "top"
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+
+{% endblock %}

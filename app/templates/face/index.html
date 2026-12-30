@@ -1,0 +1,2241 @@
+{% extends "base.html" %}
+
+{% block title %}
+Face Recognition
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- =================================================
+         PAGE HEADER
+    ================================================== -->
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Face Recognition
+        </h2>
+
+        <p class="text-muted">
+            Real-time AI face recognition and automatic attendance
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+
+        <!-- =================================================
+             LIVE CAMERA
+        ================================================== -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-camera me-2"></i>
+
+                        Live Camera
+
+                    </h5>
+
+                </div>
+
+
+                <div class="card-body text-center">
+
+                    <!-- Camera container -->
+
+                    <div
+                        id="cameraContainer"
+                        class="position-relative mx-auto"
+                        style="
+                            width: 100%;
+                            max-width: 720px;
+                        "
+                    >
+
+                        <!-- Live browser camera -->
+
+                        <video
+                            id="cameraVideo"
+                            autoplay
+                            playsinline
+                            muted
+                            class="img-fluid rounded border"
+                            style="
+                                width: 100%;
+                                display: block;
+                                object-fit: cover;
+                            "
+                        ></video>
+
+
+                        <!-- Face recognition overlay -->
+
+                        <canvas
+                            id="faceCanvas"
+                            class="position-absolute top-0 start-0"
+                            style="
+                                width: 100%;
+                                height: 100%;
+                                pointer-events: none;
+                            "
+                        ></canvas>
+
+                    </div>
+
+
+                    <!-- Camera buttons -->
+
+                    <div class="mt-3">
+
+                        <button
+                            type="button"
+                            id="startCameraBtn"
+                            class="btn btn-primary px-4"
+                        >
+
+                            <i class="fa-solid fa-camera me-2"></i>
+
+                            Allow Camera Access
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="stopCameraBtn"
+                            class="btn btn-danger px-4 ms-2"
+                            disabled
+                        >
+
+                            <i class="fa-solid fa-stop me-2"></i>
+
+                            Stop Camera
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Camera message -->
+
+                    <div
+                        id="cameraMessage"
+                        class="mt-3 text-muted"
+                    >
+
+                        Camera is not started.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RIGHT SIDE PANEL
+        ================================================== -->
+
+        <div class="col-lg-4">
+
+
+            <!-- =================================================
+                 RECOGNITION & ATTENDANCE
+            ================================================== -->
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-user-check me-2"></i>
+
+                        Recognition & Attendance
+
+                    </h5>
+
+                </div>
+
+
+                <div class="card-body text-center">
+
+
+                    <!-- Recognition icon -->
+
+                    <div
+                        id="recognitionIcon"
+                        class="mb-3"
+                        style="font-size: 50px;"
+                    >
+
+                        👤
+
+                    </div>
+
+
+                    <!-- Student name -->
+
+                    <h4
+                        id="recognizedName"
+                        class="fw-bold"
+                    >
+
+                        Unknown
+
+                    </h4>
+
+
+                    <!-- Student ID -->
+
+                    <p
+                        id="recognizedStudentId"
+                        class="text-muted mb-2"
+                    >
+
+                        Student ID: —
+
+                    </p>
+
+
+                    <!-- Recognition status -->
+
+                    <span
+                        id="recognitionStatus"
+                        class="badge bg-secondary"
+                    >
+
+                        Waiting for face
+
+                    </span>
+
+
+                    <!-- Recognition distance -->
+
+                    <div class="mt-3">
+
+                        <small
+                            id="recognitionDistance"
+                            class="text-muted"
+                        >
+
+                            Recognition distance: —
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         ATTENDANCE INFORMATION
+                    ================================================== -->
+
+                    <div
+                        id="attendanceInfo"
+                        class="mt-3 p-3 rounded"
+                        style="
+                            background-color: #111827 !important;
+                            color: #ffffff !important;
+                        "
+                    >
+
+                        <div
+                            class="small mb-1"
+                            style="color: #ffffff !important;"
+                        >
+
+                            Attendance
+
+                        </div>
+
+
+                        <div
+                            id="attendanceStatus"
+                            class="fw-semibold"
+                            style="color: #ffffff !important;"
+                        >
+
+                            Waiting for recognition...
+
+                        </div>
+
+
+                        <div
+                            id="attendanceTime"
+                            class="small mt-1"
+                            style="color: #ffffff !important;"
+                        >
+
+                            Time: —
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STUDENT DATASET
+            ================================================== -->
+
+            <div class="card shadow-sm border-0 mb-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-user me-2"></i>
+
+                        Select Student
+
+                    </h5>
+
+                </div>
+
+
+                <div class="card-body">
+
+
+                    <label
+                        for="studentSelect"
+                        class="form-label fw-semibold"
+                    >
+
+                        Student
+
+                    </label>
+
+
+                    <select
+                        id="studentSelect"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Select a student
+                        </option>
+
+
+                        {% for student in students %}
+
+                            <option
+                                value="{{ student.id }}"
+                            >
+
+                                {{ student.student_id }}
+                                -
+                                {{ student.full_name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+
+                    <!-- Manual Capture -->
+
+                    <button
+                        type="button"
+                        id="captureBtn"
+                        class="btn btn-success w-100 mt-3"
+                        disabled
+                    >
+
+                        <i class="fa-solid fa-camera me-2"></i>
+
+                        Capture Face
+
+                    </button>
+
+
+                    <!-- Auto Capture -->
+
+                    <button
+                        type="button"
+                        id="autoCaptureBtn"
+                        class="btn btn-primary w-100 mt-2"
+                        disabled
+                    >
+
+                        <i class="fa-solid fa-bolt me-2"></i>
+
+                        Start Auto Capture
+
+                    </button>
+
+
+                    <!-- Stop Auto Capture -->
+
+                    <button
+                        type="button"
+                        id="stopAutoCaptureBtn"
+                        class="btn btn-outline-danger w-100 mt-2"
+                        disabled
+                    >
+
+                        <i class="fa-solid fa-stop me-2"></i>
+
+                        Stop Auto Capture
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DATASET STATUS
+            ================================================== -->
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-secondary text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-database me-2"></i>
+
+                        Dataset Status
+
+                    </h5>
+
+                </div>
+
+
+                <div class="card-body">
+
+
+                    <p id="cameraStatus">
+
+                        ⏳ Camera not started
+
+                    </p>
+
+
+                    <p id="faceStatus">
+
+                        ⏳ Face detection waiting
+
+                    </p>
+
+
+                    <p id="datasetStatus">
+
+                        ⏳ No student selected
+
+                    </p>
+
+
+                    <hr>
+
+
+                    <!-- Dataset counter -->
+
+                    <div class="text-center">
+
+                        <h2
+                            id="captureCount"
+                            class="fw-bold mb-0"
+                        >
+
+                            0 / 100
+
+                        </h2>
+
+
+                        <small class="text-muted">
+
+                            Dataset Images
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- Progress bar -->
+
+                    <div
+                        class="progress mt-3"
+                        style="height: 12px;"
+                    >
+
+                        <div
+                            id="captureProgress"
+                            class="progress-bar"
+                            role="progressbar"
+                            style="width: 0%;"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- Percentage -->
+
+                    <div class="text-center mt-2">
+
+                        <small
+                            id="capturePercentage"
+                            class="text-muted"
+                        >
+
+                            0%
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+// =========================================================
+// GLOBAL VARIABLES
+// =========================================================
+
+let cameraStream = null;
+
+let detectionInterval = null;
+
+let recognitionRunning = false;
+
+let autoCapturing = false;
+
+
+const MAX_IMAGES = 100;
+
+const AUTO_CAPTURE_DELAY = 700;
+
+const RECOGNITION_DELAY = 1000;
+
+
+
+// =========================================================
+// DOM ELEMENTS
+// =========================================================
+
+const video =
+    document.getElementById(
+        "cameraVideo"
+    );
+
+
+const canvas =
+    document.getElementById(
+        "faceCanvas"
+    );
+
+
+const canvasContext =
+    canvas.getContext(
+        "2d"
+    );
+
+
+const startButton =
+    document.getElementById(
+        "startCameraBtn"
+    );
+
+
+const stopButton =
+    document.getElementById(
+        "stopCameraBtn"
+    );
+
+
+const captureButton =
+    document.getElementById(
+        "captureBtn"
+    );
+
+
+const autoCaptureButton =
+    document.getElementById(
+        "autoCaptureBtn"
+    );
+
+
+const stopAutoCaptureButton =
+    document.getElementById(
+        "stopAutoCaptureBtn"
+    );
+
+
+const studentSelect =
+    document.getElementById(
+        "studentSelect"
+    );
+
+
+const cameraMessage =
+    document.getElementById(
+        "cameraMessage"
+    );
+
+
+const cameraStatus =
+    document.getElementById(
+        "cameraStatus"
+    );
+
+
+const faceStatus =
+    document.getElementById(
+        "faceStatus"
+    );
+
+
+const datasetStatus =
+    document.getElementById(
+        "datasetStatus"
+    );
+
+
+const captureCount =
+    document.getElementById(
+        "captureCount"
+    );
+
+
+const captureProgress =
+    document.getElementById(
+        "captureProgress"
+    );
+
+
+const capturePercentage =
+    document.getElementById(
+        "capturePercentage"
+    );
+
+
+const recognizedName =
+    document.getElementById(
+        "recognizedName"
+    );
+
+
+const recognizedStudentId =
+    document.getElementById(
+        "recognizedStudentId"
+    );
+
+
+const recognitionStatus =
+    document.getElementById(
+        "recognitionStatus"
+    );
+
+
+const recognitionDistance =
+    document.getElementById(
+        "recognitionDistance"
+    );
+
+
+const recognitionIcon =
+    document.getElementById(
+        "recognitionIcon"
+    );
+
+
+const attendanceInfo =
+    document.getElementById(
+        "attendanceInfo"
+    );
+
+
+const attendanceStatus =
+    document.getElementById(
+        "attendanceStatus"
+    );
+
+
+const attendanceTime =
+    document.getElementById(
+        "attendanceTime"
+    );
+
+
+
+// =========================================================
+// START CAMERA
+// =========================================================
+
+startButton.addEventListener(
+    "click",
+    async function () {
+
+        try {
+
+            cameraMessage.textContent =
+                "Requesting camera permission...";
+
+
+            cameraStream =
+                await navigator.mediaDevices.getUserMedia({
+
+                    video: {
+                        facingMode: "user"
+                    },
+
+                    audio: false
+
+                });
+
+
+            video.srcObject =
+                cameraStream;
+
+
+            cameraMessage.textContent =
+                "✅ Camera connected successfully.";
+
+
+            cameraStatus.innerHTML =
+                "✅ Camera Permission Granted";
+
+
+            startButton.disabled =
+                true;
+
+
+            stopButton.disabled =
+                false;
+
+
+            updateCaptureButtons();
+
+
+            video.addEventListener(
+                "loadedmetadata",
+                function () {
+
+                    setupCanvas();
+
+                    startRecognition();
+
+                },
+                {
+                    once: true
+                }
+            );
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "Camera error:",
+                error
+            );
+
+
+            cameraStatus.innerHTML =
+                "❌ Camera Access Failed";
+
+
+            if (
+                error.name ===
+                "NotAllowedError"
+            ) {
+
+                cameraMessage.textContent =
+                    "Camera permission was denied.";
+
+            }
+
+            else if (
+                error.name ===
+                "NotFoundError"
+            ) {
+
+                cameraMessage.textContent =
+                    "No camera was found.";
+
+            }
+
+            else {
+
+                cameraMessage.textContent =
+                    "Unable to access camera: "
+                    + error.message;
+
+            }
+
+        }
+
+    }
+);
+
+
+
+// =========================================================
+// SETUP CANVAS
+// =========================================================
+
+function setupCanvas() {
+
+    if (
+        !video.videoWidth ||
+        !video.videoHeight
+    ) {
+
+        return;
+
+    }
+
+
+    canvas.width =
+        video.videoWidth;
+
+
+    canvas.height =
+        video.videoHeight;
+
+}
+
+
+
+// =========================================================
+// START RECOGNITION
+// =========================================================
+
+function startRecognition() {
+
+    stopRecognition();
+
+
+    detectionInterval =
+        setInterval(
+            recognizeCurrentFrame,
+            RECOGNITION_DELAY
+        );
+
+}
+
+
+
+// =========================================================
+// STOP RECOGNITION
+// =========================================================
+
+function stopRecognition() {
+
+    if (detectionInterval) {
+
+        clearInterval(
+            detectionInterval
+        );
+
+        detectionInterval =
+            null;
+
+    }
+
+
+    recognitionRunning =
+        false;
+
+
+    canvasContext.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+}
+
+
+
+// =========================================================
+// RECOGNIZE CURRENT CAMERA FRAME
+// =========================================================
+
+async function recognizeCurrentFrame() {
+
+    if (!cameraStream) {
+
+        return;
+
+    }
+
+
+    if (recognitionRunning) {
+
+        return;
+
+    }
+
+
+    if (
+        !video.videoWidth ||
+        !video.videoHeight
+    ) {
+
+        return;
+
+    }
+
+
+    recognitionRunning =
+        true;
+
+
+    try {
+
+        const frameCanvas =
+            document.createElement(
+                "canvas"
+            );
+
+
+        frameCanvas.width =
+            video.videoWidth;
+
+
+        frameCanvas.height =
+            video.videoHeight;
+
+
+        const frameContext =
+            frameCanvas.getContext(
+                "2d"
+            );
+
+
+        frameContext.drawImage(
+            video,
+            0,
+            0,
+            frameCanvas.width,
+            frameCanvas.height
+        );
+
+
+        const image =
+            frameCanvas.toDataURL(
+                "image/jpeg",
+                0.75
+            );
+
+
+        const response =
+            await fetch(
+                "{{ url_for('face.recognize_face') }}",
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            image: image
+                        })
+
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!result.success) {
+
+            console.error(
+                "Recognition error:",
+                result.message
+            );
+
+            return;
+
+        }
+
+
+        drawRecognitionResults(
+            result.faces || []
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Recognition request error:",
+            error
+        );
+
+    }
+
+
+    finally {
+
+        recognitionRunning =
+            false;
+
+    }
+
+}
+
+
+
+// =========================================================
+// DRAW RECOGNITION RESULTS
+// =========================================================
+
+function drawRecognitionResults(
+    faces
+) {
+
+    canvasContext.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    // =====================================================
+    // NO FACE DETECTED
+    // =====================================================
+
+    if (faces.length === 0) {
+
+        recognizedName.textContent =
+            "Unknown";
+
+
+        recognizedStudentId.textContent =
+            "Student ID: —";
+
+
+        recognitionStatus.textContent =
+            "Waiting for face";
+
+
+        recognitionStatus.className =
+            "badge bg-secondary";
+
+
+        recognitionDistance.textContent =
+            "Recognition distance: —";
+
+
+        recognitionIcon.textContent =
+            "👤";
+
+
+        faceStatus.innerHTML =
+            "⏳ Looking for face...";
+
+
+        attendanceStatus.textContent =
+            "Waiting for recognition...";
+
+
+        attendanceStatus.className =
+            "fw-semibold";
+
+
+        attendanceStatus.style.color =
+            "#ffffff";
+
+
+        attendanceTime.textContent =
+            "Time: —";
+
+
+        attendanceTime.style.color =
+            "#ffffff";
+
+
+        return;
+
+    }
+
+
+    // =====================================================
+    // FIRST DETECTED FACE
+    // =====================================================
+
+    const face =
+        faces[0];
+
+
+    const top =
+        face.top;
+
+
+    const left =
+        face.left;
+
+
+    const width =
+        face.right -
+        face.left;
+
+
+    const height =
+        face.bottom -
+        face.top;
+
+
+    // =====================================================
+    // DRAW FACE RECTANGLE
+    // =====================================================
+
+    canvasContext.strokeStyle =
+        face.recognized
+            ? "#00ff00"
+            : "#ff0000";
+
+
+    canvasContext.lineWidth =
+        4;
+
+
+    canvasContext.strokeRect(
+        left,
+        top,
+        width,
+        height
+    );
+
+
+    // =====================================================
+    // RECOGNIZED FACE
+    // =====================================================
+
+    if (
+        face.recognized &&
+        face.student_name
+    ) {
+
+        recognizedName.textContent =
+            face.student_name;
+
+
+        recognizedStudentId.textContent =
+            "Student ID: "
+            + face.student_id;
+
+
+        recognitionIcon.textContent =
+            "✅";
+
+
+        recognitionDistance.textContent =
+            "Recognition distance: "
+            + face.distance;
+
+
+        // =================================================
+        // ATTENDANCE MARKED
+        // =================================================
+
+        if (
+            face.attendance_marked
+        ) {
+
+            recognitionStatus.textContent =
+                "✓ Attendance Marked";
+
+
+            recognitionStatus.className =
+                "badge bg-success";
+
+
+            faceStatus.innerHTML =
+                "✅ Face recognized — Attendance marked";
+
+
+            attendanceStatus.textContent =
+                "✅ Present";
+
+
+            attendanceStatus.className =
+                "fw-semibold";
+
+
+            attendanceStatus.style.color =
+                "#22c55e";
+
+        }
+
+
+        // =================================================
+        // ALREADY MARKED
+        // =================================================
+
+        else if (
+            face.attendance_already_marked
+        ) {
+
+            recognitionStatus.textContent =
+                "✓ Already Marked Today";
+
+
+            recognitionStatus.className =
+                "badge bg-info text-dark";
+
+
+            faceStatus.innerHTML =
+                "ℹ️ Face recognized — Attendance already marked";
+
+
+            attendanceStatus.textContent =
+                "✓ Already Present";
+
+
+            attendanceStatus.className =
+                "fw-semibold";
+
+
+            attendanceStatus.style.color =
+                "#38bdf8";
+
+        }
+
+
+        // =================================================
+        // ATTENDANCE ERROR
+        // =================================================
+
+        else {
+
+            recognitionStatus.textContent =
+                "⚠️ Attendance Error";
+
+
+            recognitionStatus.className =
+                "badge bg-warning text-dark";
+
+
+            faceStatus.innerHTML =
+                face.attendance_message
+                ||
+                "Face recognized but attendance could not be marked.";
+
+
+            attendanceStatus.textContent =
+                face.attendance_message
+                ||
+                "Attendance could not be marked.";
+
+
+            attendanceStatus.className =
+                "fw-semibold";
+
+
+            attendanceStatus.style.color =
+                "#facc15";
+
+        }
+
+
+        // =================================================
+        // ATTENDANCE TIME
+        // =================================================
+
+        if (
+            face.attendance_time
+        ) {
+
+            attendanceTime.textContent =
+                "Time: "
+                + face.attendance_time;
+
+        }
+
+        else {
+
+            attendanceTime.textContent =
+                "Time: —";
+
+        }
+
+
+        attendanceTime.style.color =
+            "#ffffff";
+
+
+        // =================================================
+        // DISPLAY STUDENT NAME ABOVE FACE
+        // =================================================
+
+        canvasContext.font =
+            "bold 18px Arial";
+
+
+        canvasContext.fillStyle =
+            "#00ff00";
+
+
+        canvasContext.fillText(
+            face.student_name,
+            left,
+            Math.max(
+                25,
+                top - 10
+            )
+        );
+
+    }
+
+
+    // =====================================================
+    // UNKNOWN FACE
+    // =====================================================
+
+    else {
+
+        recognizedName.textContent =
+            "Unknown";
+
+
+        recognizedStudentId.textContent =
+            "Student ID: —";
+
+
+        recognitionStatus.textContent =
+            "Not Recognized";
+
+
+        recognitionStatus.className =
+            "badge bg-danger";
+
+
+        recognitionIcon.textContent =
+            "❌";
+
+
+        if (
+            face.distance !== null &&
+            face.distance !== undefined
+        ) {
+
+            recognitionDistance.textContent =
+                "Recognition distance: "
+                + face.distance;
+
+        }
+
+        else {
+
+            recognitionDistance.textContent =
+                "Recognition distance: —";
+
+        }
+
+
+        faceStatus.innerHTML =
+            "⚠️ Face detected but not recognized";
+
+
+        attendanceStatus.textContent =
+            "❌ No attendance marked";
+
+
+        attendanceStatus.className =
+            "fw-semibold";
+
+
+        attendanceStatus.style.color =
+            "#ffffff";
+
+
+        attendanceTime.textContent =
+            "Time: —";
+
+
+        attendanceTime.style.color =
+            "#ffffff";
+
+
+        // =================================================
+        // DISPLAY UNKNOWN ABOVE FACE
+        // =================================================
+
+        canvasContext.font =
+            "bold 18px Arial";
+
+
+        canvasContext.fillStyle =
+            "#ff0000";
+
+
+        canvasContext.fillText(
+            "Unknown",
+            left,
+            Math.max(
+                25,
+                top - 10
+            )
+        );
+
+    }
+
+}
+
+
+
+// =========================================================
+// STUDENT SELECTION
+// =========================================================
+
+studentSelect.addEventListener(
+    "change",
+    async function () {
+
+        if (!this.value) {
+
+            datasetStatus.innerHTML =
+                "⏳ No student selected";
+
+
+            updateProgress(
+                0
+            );
+
+
+            updateCaptureButtons();
+
+
+            return;
+
+        }
+
+
+        datasetStatus.innerHTML =
+            "🔄 Loading dataset status...";
+
+
+        updateCaptureButtons();
+
+
+        await loadDatasetStatus(
+            this.value
+        );
+
+    }
+);
+
+
+
+// =========================================================
+// LOAD DATASET STATUS
+// =========================================================
+
+async function loadDatasetStatus(
+    studentId
+) {
+
+    try {
+
+        const statusUrl =
+            "{{ url_for('face.dataset_status', student_id=0) }}"
+                .replace(
+                    "/0",
+                    "/" + studentId
+                );
+
+
+        const response =
+            await fetch(
+                statusUrl
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!result.success) {
+
+            datasetStatus.innerHTML =
+                "❌ Unable to load dataset status.";
+
+
+            updateProgress(
+                0
+            );
+
+
+            return;
+
+        }
+
+
+        updateProgress(
+            result.count
+        );
+
+
+        if (result.complete) {
+
+            datasetStatus.innerHTML =
+                "✅ Dataset collection completed successfully!";
+
+        }
+
+        else if (
+            result.count > 0
+        ) {
+
+            datasetStatus.innerHTML =
+                "📸 "
+                + result.count
+                + " dataset images already captured.";
+
+        }
+
+        else {
+
+            datasetStatus.innerHTML =
+                "👤 Student selected";
+
+        }
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Dataset status error:",
+            error
+        );
+
+
+        datasetStatus.innerHTML =
+            "❌ Unable to load dataset status.";
+
+
+        updateProgress(
+            0
+        );
+
+    }
+
+}
+
+
+
+// =========================================================
+// UPDATE CAPTURE BUTTONS
+// =========================================================
+
+function updateCaptureButtons() {
+
+    const cameraReady =
+        !!cameraStream;
+
+
+    const studentReady =
+        !!studentSelect.value;
+
+
+    captureButton.disabled =
+        !cameraReady ||
+        !studentReady ||
+        autoCapturing;
+
+
+    autoCaptureButton.disabled =
+        !cameraReady ||
+        !studentReady ||
+        autoCapturing;
+
+
+    stopAutoCaptureButton.disabled =
+        !autoCapturing;
+
+}
+
+
+
+// =========================================================
+// CAPTURE CURRENT FRAME
+// =========================================================
+
+async function captureCurrentFrame() {
+
+    if (!cameraStream) {
+
+        return {
+
+            success:
+                false,
+
+            message:
+                "Camera is not running."
+
+        };
+
+    }
+
+
+    if (!studentSelect.value) {
+
+        return {
+
+            success:
+                false,
+
+            message:
+                "Please select a student."
+
+        };
+
+    }
+
+
+    if (
+        !video.videoWidth ||
+        !video.videoHeight
+    ) {
+
+        return {
+
+            success:
+                false,
+
+            message:
+                "Camera frame is not ready."
+
+        };
+
+    }
+
+
+    const frameCanvas =
+        document.createElement(
+            "canvas"
+        );
+
+
+    frameCanvas.width =
+        video.videoWidth;
+
+
+    frameCanvas.height =
+        video.videoHeight;
+
+
+    const frameContext =
+        frameCanvas.getContext(
+            "2d"
+        );
+
+
+    frameContext.drawImage(
+        video,
+        0,
+        0,
+        frameCanvas.width,
+        frameCanvas.height
+    );
+
+
+    const image =
+        frameCanvas.toDataURL(
+            "image/jpeg",
+            0.90
+        );
+
+
+    const captureUrl =
+        "{{ url_for('face.capture_dataset', student_id=0) }}"
+            .replace(
+                "/0",
+                "/" + studentSelect.value
+            );
+
+
+    try {
+
+        const response =
+            await fetch(
+                captureUrl,
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            image:
+                                image
+                        })
+
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        return result;
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Capture error:",
+            error
+        );
+
+
+        return {
+
+            success:
+                false,
+
+            message:
+                "Server error while capturing image."
+
+        };
+
+    }
+
+}
+
+
+
+// =========================================================
+// MANUAL CAPTURE
+// =========================================================
+
+captureButton.addEventListener(
+    "click",
+    async function () {
+
+        captureButton.disabled =
+            true;
+
+
+        faceStatus.innerHTML =
+            "🔍 Capturing face...";
+
+
+        const result =
+            await captureCurrentFrame();
+
+
+        if (result.success) {
+
+            faceStatus.innerHTML =
+                "✅ Face detected";
+
+
+            datasetStatus.innerHTML =
+                "✅ Image saved: "
+                + result.filename;
+
+
+            updateProgress(
+                result.count
+            );
+
+        }
+
+
+        else {
+
+            faceStatus.innerHTML =
+                "❌ Face not captured";
+
+
+            datasetStatus.innerHTML =
+                result.message ||
+                "Unable to capture image.";
+
+        }
+
+
+        updateCaptureButtons();
+
+    }
+);
+
+
+
+// =========================================================
+// START AUTO CAPTURE
+// =========================================================
+
+autoCaptureButton.addEventListener(
+    "click",
+    async function () {
+
+        if (!cameraStream) {
+
+            alert(
+                "Please start the camera first."
+            );
+
+            return;
+
+        }
+
+
+        if (!studentSelect.value) {
+
+            alert(
+                "Please select a student first."
+            );
+
+            return;
+
+        }
+
+
+        if (autoCapturing) {
+
+            return;
+
+        }
+
+
+        autoCapturing =
+            true;
+
+
+        updateCaptureButtons();
+
+
+        datasetStatus.innerHTML =
+            "🔄 Automatic dataset collection started";
+
+
+        faceStatus.innerHTML =
+            "🔍 Preparing to capture...";
+
+
+        await automaticCaptureLoop();
+
+    }
+);
+
+
+
+// =========================================================
+// AUTOMATIC CAPTURE LOOP
+// =========================================================
+
+async function automaticCaptureLoop() {
+
+    while (
+        autoCapturing &&
+        cameraStream
+    ) {
+
+        if (!studentSelect.value) {
+
+            stopAutomaticCapture(
+                "No student selected."
+            );
+
+            return;
+
+        }
+
+
+        const result =
+            await captureCurrentFrame();
+
+
+        if (result.success) {
+
+            const count =
+                Number(
+                    result.count || 0
+                );
+
+
+            updateProgress(
+                count
+            );
+
+
+            faceStatus.innerHTML =
+                "✅ Face captured";
+
+
+            datasetStatus.innerHTML =
+                "📸 Captured image "
+                + count
+                + " / "
+                + MAX_IMAGES;
+
+
+            if (
+                count >= MAX_IMAGES
+            ) {
+
+                stopAutomaticCapture(
+                    "🎉 Dataset collection completed successfully!"
+                );
+
+
+                return;
+
+            }
+
+        }
+
+
+        else {
+
+            faceStatus.innerHTML =
+                "⚠️ Face not captured";
+
+
+            datasetStatus.innerHTML =
+                result.message ||
+                "Waiting for a clear face...";
+
+        }
+
+
+        await sleep(
+            AUTO_CAPTURE_DELAY
+        );
+
+    }
+
+}
+
+
+
+// =========================================================
+// STOP AUTO CAPTURE BUTTON
+// =========================================================
+
+stopAutoCaptureButton.addEventListener(
+    "click",
+    function () {
+
+        stopAutomaticCapture(
+            "⏹️ Automatic capture stopped."
+        );
+
+    }
+);
+
+
+
+// =========================================================
+// STOP AUTO CAPTURE
+// =========================================================
+
+function stopAutomaticCapture(
+    message
+) {
+
+    autoCapturing =
+        false;
+
+
+    if (message) {
+
+        datasetStatus.innerHTML =
+            message;
+
+    }
+
+
+    updateCaptureButtons();
+
+}
+
+
+
+// =========================================================
+// SLEEP
+// =========================================================
+
+function sleep(
+    milliseconds
+) {
+
+    return new Promise(
+        function(resolve) {
+
+            setTimeout(
+                resolve,
+                milliseconds
+            );
+
+        }
+    );
+
+}
+
+
+
+// =========================================================
+// UPDATE PROGRESS
+// =========================================================
+
+function updateProgress(
+    count
+) {
+
+    count =
+        Number(
+            count || 0
+        );
+
+
+    if (count < 0) {
+
+        count = 0;
+
+    }
+
+
+    if (count > MAX_IMAGES) {
+
+        count = MAX_IMAGES;
+
+    }
+
+
+    const percentage =
+        Math.round(
+            (
+                count /
+                MAX_IMAGES
+            ) * 100
+        );
+
+
+    captureCount.textContent =
+        count
+        + " / "
+        + MAX_IMAGES;
+
+
+    captureProgress.style.width =
+        percentage
+        + "%";
+
+
+    captureProgress.textContent =
+        percentage > 8
+            ? percentage + "%"
+            : "";
+
+
+    capturePercentage.textContent =
+        percentage
+        + "%";
+
+
+    if (
+        count >= MAX_IMAGES
+    ) {
+
+        captureProgress.classList.add(
+            "bg-success"
+        );
+
+    }
+
+    else {
+
+        captureProgress.classList.remove(
+            "bg-success"
+        );
+
+    }
+
+}
+
+
+
+// =========================================================
+// STOP CAMERA
+// =========================================================
+
+stopButton.addEventListener(
+    "click",
+    function () {
+
+        stopAutomaticCapture(
+            "⏹️ Camera stopped."
+        );
+
+
+        stopRecognition();
+
+
+        if (cameraStream) {
+
+            cameraStream
+                .getTracks()
+                .forEach(
+                    function(track) {
+
+                        track.stop();
+
+                    }
+                );
+
+            cameraStream =
+                null;
+
+        }
+
+
+        video.srcObject =
+            null;
+
+
+        cameraMessage.textContent =
+            "Camera stopped.";
+
+
+        cameraStatus.innerHTML =
+            "⏹️ Camera Stopped";
+
+
+        faceStatus.innerHTML =
+            "⏳ Face detection waiting";
+
+
+        recognizedName.textContent =
+            "Unknown";
+
+
+        recognizedStudentId.textContent =
+            "Student ID: —";
+
+
+        recognitionStatus.textContent =
+            "Waiting for face";
+
+
+        recognitionStatus.className =
+            "badge bg-secondary";
+
+
+        recognitionDistance.textContent =
+            "Recognition distance: —";
+
+
+        recognitionIcon.textContent =
+            "👤";
+
+
+        attendanceStatus.textContent =
+            "Waiting for recognition...";
+
+
+        attendanceStatus.className =
+            "fw-semibold";
+
+
+        attendanceStatus.style.color =
+            "#ffffff";
+
+
+        attendanceTime.textContent =
+            "Time: —";
+
+
+        attendanceTime.style.color =
+            "#ffffff";
+
+
+        startButton.disabled =
+            false;
+
+
+        stopButton.disabled =
+            true;
+
+
+        captureButton.disabled =
+            true;
+
+
+        autoCaptureButton.disabled =
+            true;
+
+
+        stopAutoCaptureButton.disabled =
+            true;
+
+    }
+);
+
+
+
+// =========================================================
+// INITIAL STATE
+// =========================================================
+
+updateCaptureButtons();
+
+
+if (studentSelect.value) {
+
+    loadDatasetStatus(
+        studentSelect.value
+    );
+
+}
+
+</script>
+
+{% endblock %}

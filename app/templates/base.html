@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- =====================================================
+     Basic Page Configuration
+====================================================== -->
+<meta charset="UTF-8">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+<title>
+    {% block title %}
+    Smart Attendance System
+    {% endblock %}
+</title>
+<!-- =====================================================
+     Bootstrap 5
+====================================================== -->
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+>
+<!-- =====================================================
+     Font Awesome
+====================================================== -->
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+<!-- =====================================================
+     Custom Light Theme
+====================================================== -->
+<style>
+    /* GLOBAL */
+    body {
+        background-color: #f8f9fa;
+        color: #212529;
+    }
+    /* TOP NAVBAR */
+    .navbar {
+        background-color: #212529 !important;
+        border-bottom: 1px solid #343a40;
+    }
+    .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.3px;
+    }
+    /* SIDEBAR */
+    .sidebar {
+        min-height: calc(100vh - 56px);
+        background-color: #ffffff !important;
+        border-right: 1px solid #dee2e6 !important;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .sidebar .nav-link {
+        color: #343a40;
+        padding: 12px 16px;
+        margin-bottom: 6px;
+        border-radius: 10px;
+        transition:
+            background-color 0.25s ease,
+            color 0.25s ease,
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+    .sidebar .nav-link:hover {
+        background-color: #f1f3f5;
+        color: #0d6efd;
+        transform: translateX(4px);
+    }
+    .sidebar .nav-link.active {
+        background-color: #0d6efd;
+        color: #ffffff;
+        box-shadow:
+            0 4px 12px rgba(13, 110, 253, 0.25);
+    }
+    .sidebar .nav-link.active:hover {
+        background-color: #0b5ed7;
+        color: #ffffff;
+        transform: translateX(3px);
+    }
+    /* LOGOUT */
+    .sidebar .nav-link.text-danger {
+        color: #dc3545 !important;
+    }
+    .sidebar .nav-link.text-danger:hover {
+        color: #dc3545 !important;
+        background-color: #f8d7da;
+        transform: translateX(4px);
+    }
+    /* MAIN CONTENT */
+    .main-content {
+        min-height: calc(100vh - 56px);
+        background-color: #f8f9fa;
+    }
+    /* GENERAL CARDS */
+    .card {
+        background-color: #ffffff;
+        color: #212529;
+        border-radius: 14px;
+        border-color: #dee2e6;
+        box-shadow:
+            0 6px 20px rgba(0, 0, 0, 0.08);
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+            0 14px 30px rgba(0, 0, 0, 0.14);
+    }
+    /* DASHBOARD CARDS */
+    .dashboard-card {
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-7px);
+        box-shadow:
+            0 16px 35px rgba(0, 0, 0, 0.16);
+    }
+    /* CARD TEXT */
+    .card-title {
+        color: #6c757d;
+    }
+    .card h2 {
+        color: #212529;
+    }
+    /* TABLES */
+    .table {
+        color: #212529;
+    }
+    .table thead {
+        color: #343a40;
+    }
+    .table-light {
+        --bs-table-bg: #f8f9fa;
+        --bs-table-color: #212529;
+    }
+    .table-hover > tbody > tr:hover {
+        --bs-table-hover-bg: #f1f3f5;
+        --bs-table-hover-color: #212529;
+    }
+    /* FORM CONTROLS */
+    .form-control,
+    .form-select {
+        background-color: #ffffff;
+        border-color: #ced4da;
+        color: #212529;
+        border-radius: 8px;
+    }
+    .form-control:focus,
+    .form-select:focus {
+        background-color: #ffffff;
+        color: #212529;
+        border-color: #86b7fe;
+        box-shadow:
+            0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+    }
+    .form-control::placeholder {
+        color: #6c757d;
+    }
+    /* TEXT */
+    .text-muted {
+        color: #6c757d !important;
+    }
+    /* HORIZONTAL RULE */
+    hr {
+        border-color: #dee2e6;
+    }
+    /* ICON CIRCLE */
+    .icon-circle {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 20px;
+    }
+    /* BUTTONS */
+    .btn {
+        border-radius: 8px;
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow:
+            0 5px 14px rgba(0, 0, 0, 0.15);
+    }
+    /* NAVIGATION ICONS */
+    .sidebar .nav-link i {
+        width: 20px;
+        text-align: center;
+    }
+    /* SMOOTH ELEMENTS */
+    .card,
+    .btn,
+    .nav-link {
+        will-change: transform;
+    }
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 767.98px) {
+        .sidebar {
+            min-height: auto;
+        }
+        .main-content {
+            min-height: auto;
+        }
+    }
+</style>
+</head>
+<body>
+<!-- =====================================================
+     AUTHENTICATION PAGE
+====================================================== -->
+{% if not current_user.is_authenticated %}
+    {% block auth_content %}
+    {% endblock %}
+{% else %}
+    <!-- =================================================
+         TOP NAVIGATION BAR
+    ================================================== -->
+    <nav class="navbar navbar-dark shadow-sm">
+        <div class="container-fluid">
+            <!-- Application Brand -->
+            <a
+                class="navbar-brand"
+                href="{{ url_for('main.dashboard') }}"
+            >
+                <i class="fa-solid fa-user-check me-2"></i>
+                Smart Attendance System
+            </a>
+            <!-- Logged-in Administrator -->
+            <div class="text-white">
+                <i class="fa-solid fa-user-shield me-2"></i>
+                {{ current_user.username }}
+            </div>
+        </div>
+    </nav>
+    <!-- =================================================
+         APPLICATION LAYOUT
+    ================================================== -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- =============================================
+                 SIDEBAR
+            ============================================== -->
+            <div class="col-md-2 sidebar">
+                <div class="pt-4">
+                    <ul class="nav flex-column">
+                        <!-- DASHBOARD -->
+                        <li class="nav-item">
+                            <a
+                                href="{{ url_for('main.dashboard') }}"
+                                class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}"
+                            >
+                                <i class="fa-solid fa-house me-2"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <!-- STUDENTS -->
+                        <li class="nav-item">
+                            <a
+                                href="{{ url_for('students.student_list') }}"
+                                class="nav-link {% if request.endpoint and request.endpoint.startswith('students.') %}active{% endif %}"
+                            >
+                                <i class="fa-solid fa-user-graduate me-2"></i>
+                                Students
+                            </a>
+                        </li>
+                        <!-- ATTENDANCE -->
+                        <li class="nav-item">
+                            <a
+                                href="{{ url_for('attendance.attendance_home') }}"
+                                class="nav-link {% if request.endpoint and request.endpoint.startswith('attendance.') %}active{% endif %}"
+                            >
+                                <i class="fa-solid fa-calendar-check me-2"></i>
+                                Attendance
+                            </a>
+                        </li>
+                        <!-- AI RECOGNITION -->
+                        <li class="nav-item">
+                            <a
+                                href="{{ url_for('face.face_home') }}"
+                                class="nav-link {% if request.endpoint and request.endpoint.startswith('face.') %}active{% endif %}"
+                            >
+                                <i class="fa-solid fa-camera me-2"></i>
+                                AI Recognition
+                            </a>
+                        </li>
+                        <!-- REPORTS -->
+                        <li class="nav-item">
+                            <a
+                                href="{{ url_for('reports.reports_home') }}"
+                                class="nav-link {% if request.endpoint and request.endpoint.startswith('reports.') %}active{% endif %}"
+                            >
+                                <i class="fa-solid fa-chart-column me-2"></i>
+                                Reports
+                            </a>
+                        </li>
+                        <!-- SETTINGS -->
+                        <li class="nav-item">
+                            <a
+                                href="{{ url_for('auth.settings') }}"
+                                class="nav-link {% if request.endpoint == 'auth.settings' %}active{% endif %}"
+                            >
+                                <i class="fa-solid fa-gear me-2"></i>
+                                Settings
+                            </a>
+                        </li>
+                        <!-- DIVIDER -->
+                        <hr class="text-secondary mx-3">
+                        <!-- LOGOUT -->
+                        <li class="nav-item">
+                            <a
+                                href="{{ url_for('auth.logout') }}"
+                                class="nav-link text-danger"
+                            >
+                                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- =============================================
+                 MAIN PAGE CONTENT
+            ============================================== -->
+            <div class="col-md-10 main-content">
+                <div class="py-4">
+                    {% block content %}
+                    {% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+<!-- =====================================================
+     BOOTSTRAP JAVASCRIPT
+====================================================== -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+<!-- =====================================================
+     PAGE-SPECIFIC JAVASCRIPT
+====================================================== -->
+{% block scripts %}
+{% endblock %}
+</body>
+</html>

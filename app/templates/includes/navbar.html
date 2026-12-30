@@ -1,0 +1,93 @@
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container-fluid">
+
+        <!-- Logo -->
+
+        <a class="navbar-brand fw-bold">
+
+            <i class="fa-solid fa-user-check me-2"></i>
+
+            AI Smart Attendance System
+
+        </a>
+
+        <div class="d-flex align-items-center ms-auto">
+
+            <!-- Notification -->
+
+            <button
+                class="btn btn-dark border-0 me-3">
+
+                <i class="fa-regular fa-bell fs-5"></i>
+
+            </button>
+
+            <!-- Today's Date -->
+
+            <span
+                class="text-light me-4"
+                id="currentDate">
+
+            </span>
+
+            <!-- User -->
+
+            <div class="dropdown">
+
+                <a
+                    href="#"
+                    class="text-decoration-none text-white dropdown-toggle"
+                    data-bs-toggle="dropdown">
+
+                    <i class="fa-solid fa-circle-user me-2"></i>
+
+                    {{ current_user.username }}
+
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                    <li>
+
+                        <a
+                            class="dropdown-item"
+                            href="#">
+
+                            <i class="fa-solid fa-user me-2"></i>
+
+                            Profile
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <hr class="dropdown-divider">
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            class="dropdown-item text-danger"
+                            href="{{ url_for('auth.logout') }}">
+
+                            <i class="fa-solid fa-right-from-bracket me-2"></i>
+
+                            Logout
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>

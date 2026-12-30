@@ -1,0 +1,143 @@
+<!-- ==========================================================
+     Sidebar
+========================================================== -->
+
+<div class="col-md-2 bg-light min-vh-100 border-end">
+
+    <div class="pt-4">
+
+        <ul class="nav flex-column">
+
+            <!-- ==========================================
+                 Dashboard
+            =========================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('main.dashboard') }}"
+                    class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}">
+
+                    <i class="fa-solid fa-house me-2"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <!-- ==========================================
+                 Students
+            =========================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('students.student_list') }}"
+                    class="nav-link {% if request.endpoint and request.endpoint.startswith('students.') %}active{% endif %}">
+
+                    <i class="fa-solid fa-user-graduate me-2"></i>
+
+                    Students
+
+                </a>
+
+            </li>
+
+            <!-- ==========================================
+                 Attendance
+            =========================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    href="#"
+                    class="nav-link">
+
+                    <i class="fa-solid fa-calendar-check me-2"></i>
+
+                    Attendance
+
+                </a>
+
+            </li>
+
+            <!-- ==========================================
+                 AI Recognition
+            =========================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('face.face_home') }}"
+                    class="nav-link {% if request.endpoint and request.endpoint.startswith('face.') %}active{% endif %}">
+
+                    <i class="fa-solid fa-camera me-2"></i>
+
+                    AI Recognition
+
+                </a>
+
+            </li>
+
+            <!-- ==========================================
+                 Reports
+            =========================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    href="#"
+                    class="nav-link">
+
+                    <i class="fa-solid fa-chart-column me-2"></i>
+
+                    Reports
+
+                </a>
+
+            </li>
+
+            <!-- ==========================================
+                 Settings
+            =========================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    href="#"
+                    class="nav-link">
+
+                    <i class="fa-solid fa-gear me-2"></i>
+
+                    Settings
+
+                </a>
+
+            </li>
+
+            <hr class="text-secondary mx-3">
+
+            <!-- ==========================================
+                 Logout
+            =========================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('auth.logout') }}"
+                    class="nav-link text-danger">
+
+                    <i class="fa-solid fa-right-from-bracket me-2"></i>
+
+                    Logout
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>

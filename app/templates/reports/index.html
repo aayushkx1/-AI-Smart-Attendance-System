@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance Reports{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">
+            <i class="fa-solid fa-chart-column text-primary me-2"></i>
+            Attendance Reports
+        </h2>
+
+        <p class="text-muted">
+            Analyze student attendance and performance.
+        </p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+
+        <!-- Total Students -->
+        <div class="col-md-4">
+            <div class="card border-primary shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Students</p>
+
+                    <h2 class="fw-bold">
+                        {{ total_students }}
+                    </h2>
+
+                    <i class="fa-solid fa-users text-primary fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Days -->
+        <div class="col-md-4">
+            <div class="card border-success shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Attendance Days</p>
+
+                    <h2 class="fw-bold text-success">
+                        {{ total_days }}
+                    </h2>
+
+                    <i class="fa-solid fa-calendar-check text-success fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Average Attendance -->
+        <div class="col-md-4">
+            <div class="card border-warning shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Average Attendance</p>
+
+                    <h2 class="fw-bold text-warning">
+                        {{ average_percentage }}%
+                    </h2>
+
+                    <i class="fa-solid fa-chart-line text-warning fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Start Date -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            Start Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="start_date"
+                            class="form-control"
+                            value="{{ start_date }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- End Date -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">
+                            End Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="end_date"
+                            class="form-control"
+                            value="{{ end_date }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- Student Search -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Search Student
+                        </label>
+
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            placeholder="Name or Student ID"
+                            value="{{ search }}"
+                        >
+                    </div>
+
+                    <!-- Filter Button -->
+                    <div class="col-md-2">
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100"
+                        >
+                            <i class="fa-solid fa-filter me-1"></i>
+                            Filter
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Export Button -->
+    <div class="text-end mb-3">
+
+        <a
+            href="{{ url_for(
+                'reports.export_reports',
+                start_date=start_date,
+                end_date=end_date,
+                search=search
+            ) }}"
+            class="btn btn-success"
+        >
+            <i class="fa-solid fa-file-excel me-2"></i>
+            Export to Excel
+        </a>
+
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="fa-solid fa-table me-2"></i>
+                Student Attendance Summary
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            {% if report_records %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">#</th>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Present Days</th>
+                                <th>Absent Days</th>
+                                <th>Attendance %</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for record in report_records %}
+
+                                <tr>
+
+                                    <!-- Serial Number -->
+                                    <td class="ps-4">
+                                        {{ loop.index }}
+                                    </td>
+
+                                    <!-- Student ID -->
+                                    <td>
+                                        {{ record.student.student_id }}
+                                    </td>
+
+                                    <!-- Student Name -->
+                                    <td class="fw-semibold">
+                                        {{ record.student.full_name }}
+                                    </td>
+
+                                    <!-- Present Days -->
+                                    <td>
+                                        <span class="badge bg-success">
+                                            {{ record.present_days }}
+                                        </span>
+                                    </td>
+
+                                    <!-- Absent Days -->
+                                    <td>
+                                        <span class="badge bg-danger">
+                                            {{ record.absent_days }}
+                                        </span>
+                                    </td>
+
+                                    <!-- Attendance Percentage -->
+                                    <td>
+
+                                        {% if record.percentage >= 75 %}
+
+                                            <span class="badge bg-success">
+                                                {{ record.percentage }}%
+                                            </span>
+
+                                        {% elif record.percentage >= 50 %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                {{ record.percentage }}%
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-danger">
+                                                {{ record.percentage }}%
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <!-- No Records Found -->
+                <div class="text-center py-5">
+
+                    <i class="fa-solid fa-file-circle-xmark text-muted fs-1 mb-3"></i>
+
+                    <h5>No Report Records Found</h5>
+
+                    <p class="text-muted mb-0">
+                        No students or attendance records match your filters.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

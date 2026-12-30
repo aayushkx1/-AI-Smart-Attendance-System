@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+
+{% block title %}
+Students
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ==========================================
+    Header
+    =========================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Student Management
+            </h2>
+
+            <p class="text-muted mb-0">
+                Manage all registered students
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('students.add_student') }}"
+            class="btn btn-primary">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Add Student
+
+        </a>
+
+    </div>
+
+
+    <!-- ==========================================
+    Statistics
+    =========================================== -->
+
+    <div class="row mb-4">
+
+        <div class="col-lg-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total Students
+                    </h6>
+
+                    <h2 class="fw-bold text-primary">
+                        {{ students|length }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+    Search
+    =========================================== -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <input
+                type="text"
+                id="studentSearch"
+                class="form-control"
+                placeholder="Search by Student ID or Name...">
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+    Student Table
+    =========================================== -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table
+                    class="table table-hover align-middle"
+                    id="studentTable">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Photo</th>
+
+                            <th>Student ID</th>
+
+                            <th>Name</th>
+
+                            <th>Email</th>
+
+                            <th>Branch</th>
+
+                            <th>Year</th>
+
+                            <th>Section</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for student in students %}
+
+                        <tr>
+
+                            <td>
+                                {{ student.id }}
+                            </td>
+
+
+                            <!-- Student Photo -->
+
+                            <td>
+
+                                {% if student.photo %}
+
+                                    <img
+                                        src="{{ url_for('static', filename='uploads/students/' + student.photo) }}"
+                                        width="55"
+                                        height="55"
+                                        class="rounded-circle border"
+                                        style="object-fit: cover;">
+
+                                {% else %}
+
+                                    <div
+                                        class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center"
+                                        style="width: 55px; height: 55px;">
+
+                                        <i class="fa-solid fa-user"></i>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+                                {{ student.student_id }}
+                            </td>
+
+                            <td>
+                                {{ student.full_name }}
+                            </td>
+
+                            <td>
+                                {{ student.email }}
+                            </td>
+
+                            <td>
+                                {{ student.branch }}
+                            </td>
+
+                            <td>
+                                {{ student.year }}
+                            </td>
+
+                            <td>
+                                {{ student.section }}
+                            </td>
+
+
+                            <!-- =====================================
+                            Action Buttons
+                            ====================================== -->
+
+                            <td class="text-nowrap">
+
+                                <!-- VIEW BUTTON -->
+
+                                <a
+                                    href="{{ url_for('students.view_student', student_id=student.id) }}"
+                                    class="btn btn-info btn-sm text-white"
+                                    title="View Student">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </a>
+
+
+                                <!-- EDIT BUTTON -->
+
+                                <a
+                                    href="{{ url_for('students.edit_student', student_id=student.id) }}"
+                                    class="btn btn-warning btn-sm text-white"
+                                    title="Edit Student">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </a>
+
+
+                                <!-- DELETE BUTTON -->
+
+                                <button
+                                    type="button"
+                                    class="btn btn-danger btn-sm delete-btn"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteStudentModal"
+                                    data-student-name="{{ student.full_name }}"
+                                    data-delete-url="{{ url_for('students.delete_student', student_id=student.id) }}"
+                                    title="Delete Student">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="9"
+                                class="text-center py-5">
+
+                                <h5 class="text-muted">
+                                    No Students Registered Yet
+                                </h5>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+DELETE CONFIRMATION MODAL
+========================================== -->
+
+<div
+    class="modal fade"
+    id="deleteStudentModal"
+    tabindex="-1"
+    aria-labelledby="deleteStudentModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+
+            <div class="modal-header">
+
+                <h5
+                    class="modal-title text-danger"
+                    id="deleteStudentModalLabel">
+
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>
+
+                    Delete Student
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <!-- Modal Body -->
+
+            <div class="modal-body">
+
+                <p>
+
+                    Are you sure you want to delete
+
+                    <strong id="studentName"></strong>?
+
+                </p>
+
+                <p class="text-danger mb-0">
+
+                    This action cannot be undone.
+
+                </p>
+
+            </div>
+
+
+            <!-- Modal Footer -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+
+                <!-- DELETE FORM -->
+
+                <form
+                    id="deleteForm"
+                    method="POST">
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger">
+
+                        <i class="fa-solid fa-trash me-1"></i>
+
+                        Delete Student
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+<!-- ==========================================
+PAGE JAVASCRIPT
+========================================== -->
+
+{% block scripts %}
+
+<script>
+
+// ==========================================
+// Search Students
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("studentSearch");
+
+    const tableRows = document.querySelectorAll(
+        "#studentTable tbody tr"
+    );
+
+    if (searchInput) {
+
+        searchInput.addEventListener("keyup", function () {
+
+            const value = this.value.toLowerCase();
+
+            tableRows.forEach(function (row) {
+
+                row.style.display =
+                    row.innerText.toLowerCase().includes(value)
+                    ? ""
+                    : "none";
+
+            });
+
+        });
+
+    }
+
+
+    // ==========================================
+    // Delete Student Modal
+    // ==========================================
+
+    const deleteModal = document.getElementById(
+        "deleteStudentModal"
+    );
+
+    if (deleteModal) {
+
+        deleteModal.addEventListener("show.bs.modal", function (event) {
+
+            const button = event.relatedTarget;
+
+            if (!button) {
+                return;
+            }
+
+            const studentName = button.getAttribute(
+                "data-student-name"
+            );
+
+            const deleteUrl = button.getAttribute(
+                "data-delete-url"
+            );
+
+            document.getElementById("studentName").textContent =
+                studentName;
+
+            document.getElementById("deleteForm").action =
+                deleteUrl;
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

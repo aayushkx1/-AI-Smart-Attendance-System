@@ -1,0 +1,486 @@
+{% extends "base.html" %}
+
+{% block title %}
+Attendance
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- =====================================================
+         Page Header
+    ====================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="fa-solid fa-calendar-check me-2"></i>
+                Attendance
+            </h2>
+
+            <p class="text-muted mb-0">
+                View and monitor student attendance records
+            </p>
+        </div>
+
+        <div class="text-end">
+            <span class="text-muted">
+                Selected Date
+            </span>
+
+            <h5 class="fw-bold mb-0">
+                {{ selected_date }}
+            </h5>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         Attendance Statistics
+    ====================================================== -->
+
+    <div class="row g-3 mb-4">
+
+        <!-- Total Students -->
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Total Students
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                {{ total_students }}
+                            </h2>
+
+                        </div>
+
+                        <div class="text-primary fs-2">
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Present -->
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Present
+                            </p>
+
+                            <h2 class="fw-bold text-success mb-0">
+                                {{ present_count }}
+                            </h2>
+
+                        </div>
+
+                        <div class="text-success fs-2">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Absent -->
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Absent
+                            </p>
+
+                            <h2 class="fw-bold text-danger mb-0">
+                                {{ absent_count }}
+                            </h2>
+
+                        </div>
+
+                        <div class="text-danger fs-2">
+
+                            <i class="fa-solid fa-user-xmark"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         Filters
+    ====================================================== -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form
+                method="GET"
+                action="{{ url_for('attendance.attendance_home') }}"
+            >
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Date -->
+                    <div class="col-md-4">
+
+                        <label
+                            for="date"
+                            class="form-label fw-semibold"
+                        >
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            name="date"
+                            class="form-control"
+                            value="{{ selected_date }}"
+                        >
+
+                    </div>
+
+
+                    <!-- Search -->
+                    <div class="col-md-5">
+
+                        <label
+                            for="search"
+                            class="form-label fw-semibold"
+                        >
+                            Search Student
+                        </label>
+
+                        <input
+                            type="text"
+                            id="search"
+                            name="search"
+                            class="form-control"
+                            placeholder="Search by name or Student ID..."
+                            value="{{ search }}"
+                        >
+
+                    </div>
+
+
+                    <!-- Apply Filter -->
+                    <div class="col-md-3">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100"
+                        >
+
+                            <i class="fa-solid fa-filter me-2"></i>
+
+                            Apply Filter
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         Attendance Records
+    ====================================================== -->
+
+    <div class="card shadow-sm border-0">
+
+        <!-- Card Header -->
+        <div class="card-header bg-dark text-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h5 class="mb-0">
+
+                    <i class="fa-solid fa-list-check me-2"></i>
+
+                    Attendance Records
+
+                </h5>
+
+                <span class="badge bg-light text-dark">
+
+                    {{ attendance_records|length }}
+
+                    Records
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card Body -->
+        <div class="card-body p-0">
+
+            {% if attendance_records %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <!-- Table Header -->
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th class="ps-4">
+                                    #
+                                </th>
+
+                                <th>
+                                    Student ID
+                                </th>
+
+                                <th>
+                                    Student Name
+                                </th>
+
+                                <th>
+                                    Branch
+                                </th>
+
+                                <th>
+                                    Year
+                                </th>
+
+                                <th>
+                                    Section
+                                </th>
+
+                                <th>
+                                    Check-In Time
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- Table Body -->
+                        <tbody>
+
+                            {% for record in attendance_records %}
+
+                                <tr>
+
+                                    <!-- Serial Number -->
+                                    <td class="ps-4">
+
+                                        {{ loop.index }}
+
+                                    </td>
+
+
+                                    <!-- Student ID -->
+                                    <td>
+
+                                        <span class="fw-semibold">
+
+                                            {{ record.student.student_id }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- Student Name -->
+                                    <td>
+
+                                        <div class="d-flex align-items-center">
+
+                                            <div
+                                                class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
+                                                style="width: 38px; height: 38px;"
+                                            >
+
+                                                <i class="fa-solid fa-user"></i>
+
+                                            </div>
+
+                                            <span class="fw-semibold">
+
+                                                {{ record.student.full_name }}
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- Branch -->
+                                    <td>
+
+                                        {{ record.student.branch }}
+
+                                    </td>
+
+
+                                    <!-- Year -->
+                                    <td>
+
+                                        {{ record.student.year }}
+
+                                    </td>
+
+
+                                    <!-- Section -->
+                                    <td>
+
+                                        {{ record.student.section }}
+
+                                    </td>
+
+
+                                    <!-- Check-In Time -->
+                                    <td>
+
+                                        <span class="fw-semibold">
+
+                                            {{ record.check_in_time.strftime("%I:%M:%S %p") }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- Status -->
+                                    <td>
+
+                                        {% if record.status == "Present" %}
+
+                                            <span class="badge bg-success">
+
+                                                <i class="fa-solid fa-check me-1"></i>
+
+                                                Present
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-danger">
+
+                                                {{ record.status }}
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <!-- =================================================
+                     Empty State
+                ================================================== -->
+
+                <div class="text-center py-5">
+
+                    <div
+                        class="text-muted mb-3"
+                        style="font-size: 50px;"
+                    >
+
+                        <i class="fa-solid fa-calendar-xmark"></i>
+
+                    </div>
+
+                    <h5 class="fw-bold">
+
+                        No Attendance Records
+
+                    </h5>
+
+                    <p class="text-muted mb-0">
+
+                        No students have been marked present
+                        for {{ selected_date }}.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

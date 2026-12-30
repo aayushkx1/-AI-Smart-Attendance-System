@@ -1,0 +1,471 @@
+/* ==========================================================
+   AI Smart Attendance System
+   Main Stylesheet
+   Author: Aayush
+========================================================== */
+
+/* ==========================================================
+   Google Font
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================
+   Root Variables
+========================================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+
+    --sidebar: #111827;
+    --background: #f4f7fb;
+    --card: #ffffff;
+
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+
+}
+
+/* ==========================================================
+   Global Styles
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: "Poppins", sans-serif;
+    background: var(--background);
+
+}
+
+/* ==========================================================
+   Navbar
+========================================================== */
+
+.navbar {
+
+    height: 70px;
+    background: var(--sidebar) !important;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+
+}
+
+.navbar-brand {
+
+    font-size: 28px;
+    font-weight: 600;
+
+}
+
+.navbar .dropdown-toggle {
+
+    color: white;
+    text-decoration: none;
+
+}
+
+.navbar .dropdown-toggle:hover {
+
+    color: #dbeafe;
+
+}
+
+/* ==========================================================
+   Navbar Buttons
+========================================================== */
+
+.btn-dark {
+
+    background: transparent;
+    border: none;
+
+}
+
+.btn-dark:hover {
+
+    background: rgba(255, 255, 255, 0.08);
+
+}
+
+/* ==========================================================
+   Dropdown
+========================================================== */
+
+.dropdown-menu {
+
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+}
+
+.dropdown-item {
+
+    padding: 10px 18px;
+
+}
+
+.dropdown-item:hover {
+
+    background: #eff6ff;
+
+}
+
+/* ==========================================================
+   Sidebar
+========================================================== */
+
+.bg-light {
+
+    background: var(--sidebar) !important;
+
+}
+
+.border-end {
+
+    border: none !important;
+
+}
+
+.nav {
+
+    margin-top: 20px;
+
+}
+
+.nav-link {
+
+    color: #d1d5db !important;
+
+    margin: 6px 14px;
+
+    padding: 12px 18px;
+
+    border-radius: 12px;
+
+    transition: 0.3s;
+
+    font-weight: 500;
+
+}
+
+.nav-link i {
+
+    width: 28px;
+
+}
+
+.nav-link:hover {
+
+    background: rgba(255, 255, 255, 0.10);
+
+    color: white !important;
+
+    transform: translateX(6px);
+
+}
+
+.nav-link.active {
+
+    background: var(--primary);
+
+    color: white !important;
+
+}
+
+/* Logout */
+
+.text-danger {
+
+    color: #ff7b7b !important;
+
+}
+
+/* ==========================================================
+   Dashboard Heading
+========================================================== */
+
+h2 {
+
+    font-size: 50px;
+
+    font-weight: 700;
+
+    color: var(--text-dark);
+
+}
+
+/* ==========================================================
+   Dashboard Cards
+========================================================== */
+
+.card {
+
+    border: none;
+
+    border-radius: 18px;
+
+    background: var(--card);
+
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+
+    transition: all 0.3s ease;
+
+}
+
+.card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+
+}
+
+.card-body {
+
+    padding: 28px;
+
+}
+
+.card h5 {
+
+    color: var(--text-light);
+
+    font-weight: 500;
+
+}
+
+.card h2 {
+
+    font-size: 44px;
+
+    font-weight: 700;
+
+    margin-top: 12px;
+
+}
+
+/* ==========================================================
+   Footer
+========================================================== */
+
+footer {
+
+    margin-top: 60px;
+
+    color: var(--text-light);
+
+    font-size: 18px;
+
+}
+
+/* ==========================================================
+   Horizontal Line
+========================================================== */
+
+hr {
+
+    opacity: 0.15;
+
+}
+
+/* ==========================================================
+   Scrollbar
+========================================================== */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #cbd5e1;
+
+    border-radius: 10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #94a3b8;
+
+}
+
+/* ==========================================================
+   Responsive Design
+========================================================== */
+
+@media (max-width: 992px) {
+
+    .bg-light {
+
+        min-height: auto;
+
+    }
+
+    h2 {
+
+        font-size: 38px;
+
+    }
+
+    .card {
+
+        margin-bottom: 20px;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .navbar-brand {
+
+        font-size: 20px;
+
+    }
+
+    .nav-link {
+
+        margin: 4px 10px;
+
+    }
+
+}
+/* ==========================================================
+   Dashboard Welcome Section
+========================================================== */
+
+#greeting {
+
+    font-size: 48px;
+
+    font-weight: 700;
+
+    color: var(--text-dark);
+
+    margin-bottom: 10px;
+
+}
+
+#todayDate {
+
+    font-size: 16px;
+
+    color: var(--text-light);
+
+}
+
+.text-muted {
+
+    font-size: 18px !important;
+
+}
+/* ==========================================================
+   Dashboard Cards
+========================================================== */
+
+.dashboard-card{
+
+    border:none;
+
+    border-left:6px solid transparent;
+
+}
+
+.border-primary{
+
+    border-left-color:#2563EB !important;
+
+}
+
+.border-success{
+
+    border-left-color:#22C55E !important;
+
+}
+
+.border-danger{
+
+    border-left-color:#EF4444 !important;
+
+}
+
+.border-warning{
+
+    border-left-color:#F59E0B !important;
+
+}
+
+.icon-circle{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:28px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+.dashboard-card h2{
+
+    font-size:44px;
+
+    font-weight:700;
+
+}
+
+.card-title{
+
+    font-size:18px;
+
+    color:#6B7280;
+
+    font-weight:600;
+
+}
+
+.badge{
+
+    margin-top:10px;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:500;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}
