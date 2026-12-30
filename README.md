@@ -64,72 +64,38 @@ It provides an admin dashboard to manage students, collect face datasets, monito
 * Attendance overview.
 * Centralized management interface.
 
-🛠️ Technology Stack
+## 🛠️ Technology Stack
 
-Category	Technologies
-Programming Language	Python
-Backend	Flask
-Frontend	HTML, CSS, JavaScript, Bootstrap
-Database	MySQL
-Computer Vision	OpenCV
-Face Recognition	Face Recognition, dlib
-ORM	Flask-SQLAlchemy
-Authentication	Flask-Login
-Forms	Flask-WTF
-Data Export	Excel
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | Flask |
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| Database | MySQL |
+| Computer Vision | OpenCV |
+| Face Recognition | Face Recognition, dlib |
+| ORM | Flask-SQLAlchemy |
+| Authentication | Flask-Login |
+| Forms | Flask-WTF |
+| Data Export | Excel |
 
-📂 Project Structure
+## 📂 Project Structure
 
+```text
 AI-Smart-Attendance-System/
 │
 ├── app/
-│   │
 │   ├── attendance/
-│   │   ├── __init__.py
-│   │   ├── routes.py
-│   │   └── service.py
-│   │
 │   ├── auth/
-│   │   ├── __init__.py
-│   │   ├── forms.py
-│   │   └── routes.py
-│   │
 │   ├── face/
-│   │   ├── __init__.py
-│   │   ├── camera.py
-│   │   ├── dataset.py
-│   │   ├── detector.py
-│   │   ├── encoder.py
-│   │   ├── recognizer.py
-│   │   ├── routes.py
-│   │   └── stream.py
-│   │
 │   ├── models/
-│   │   ├── __init__.py
-│   │   ├── admin.py
-│   │   ├── attendance.py
-│   │   └── student.py
-│   │
 │   ├── reports/
-│   │   ├── __init__.py
-│   │   └── routes.py
-│   │
 │   ├── routes/
-│   │   ├── __init__.py
-│   │   └── main.py
-│   │
 │   ├── students/
-│   │   ├── __init__.py
-│   │   ├── forms.py
-│   │   └── routes.py
-│   │
 │   ├── static/
 │   │   ├── css/
-│   │   ├── js/
-│   │   └── uploads/
-│   │
+│   │   └── js/
 │   ├── templates/
-│   │
 │   ├── config.py
 │   └── __init__.py
 │
@@ -138,6 +104,7 @@ AI-Smart-Attendance-System/
 ├── run.py
 ├── .gitignore
 └── README.md
+```
 
 ⚙️ Installation and Setup
 
