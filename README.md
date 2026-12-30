@@ -6,7 +6,7 @@ The system provides an interactive admin dashboard, student management, automati
 
 ⸻
 
-#🚀 Features
+# 🚀 Features
 
 * 🔐 Admin Authentication – Secure admin login and logout.
 * 📊 Admin Dashboard – Overview of students and attendance records.
@@ -22,7 +22,7 @@ The system provides an interactive admin dashboard, student management, automati
 
 ⸻
 
-#🛠️ Tech Stack
+# 🛠️ Tech Stack
 
 Category	Technologies
 Programming Language	Python
@@ -40,7 +40,7 @@ Version Control	Git & GitHub
 
 ⸻
 
-#📸 Application Screenshots
+# 📸 Application Screenshots
 
 1. Admin Dashboard
 
@@ -54,7 +54,7 @@ Version Control	Git & GitHub
 
 ⸻
 
-#📂 Project Structure
+# 📂 Project Structure
 
 AI-Smart-Attendance-System/
 │
@@ -83,7 +83,7 @@ AI-Smart-Attendance-System/
 
 ⸻
 
-#⚙️ Installation & Setup
+# ⚙️ Installation & Setup
 
 1. Clone the Repository
 
@@ -128,7 +128,7 @@ http://127.0.0.1:5000
 
 ⸻
 
-#🔄 How It Works
+# 🔄 How It Works
 
 1. Admin logs into the system.
 2. Admin registers students and enters their details.
@@ -140,7 +140,7 @@ http://127.0.0.1:5000
 
 ⸻
 
-#🎯 Project Objectives
+# 🎯 Project Objectives
 
 * Automate the traditional attendance process.
 * Reduce manual attendance recording.
@@ -151,7 +151,7 @@ http://127.0.0.1:5000
 
 ⸻
 
-#👨‍💻 Developed By
+# 👨‍💻 Developed By
 
 Aayush Kumar
 
