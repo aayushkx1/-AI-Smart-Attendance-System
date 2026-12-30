@@ -211,6 +211,8 @@ The system follows this workflow:
 
 
 
+
+
 🔐 Security and Privacy
 
 * Admin passwords are stored using password hashing.
