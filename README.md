@@ -197,6 +197,20 @@ The system follows this workflow:
 6. Attendance is automatically recorded for recognized students.
 7. Attendance records can be viewed and exported through the reports section.
 
+📸 Application Screenshots
+
+1. Admin Dashboard
+
+2. Student Management
+
+3. Attendance Management
+
+4. Face Recognition
+
+5. Attendance Reports
+
+
+
 🔐 Security and Privacy
 
 * Admin passwords are stored using password hashing.
