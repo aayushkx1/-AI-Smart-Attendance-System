@@ -1,4 +1,4 @@
-## 🎓 AI Smart Attendance Monitoring System
+# 🎓 AI Smart Attendance Monitoring System
 
 An AI-powered Face Recognition Based Attendance Management System built using Python and Flask. The application automates student attendance using real-time face recognition through a webcam, reducing manual work and improving attendance management.
 
@@ -6,7 +6,7 @@ The system provides an interactive admin dashboard, student management, automati
 
 ⸻
 
-# 🚀 Features
+## 🚀 Features
 
 * 🔐 Admin Authentication – Secure admin login and logout.
 * 📊 Admin Dashboard – Overview of students and attendance records.
@@ -22,39 +22,40 @@ The system provides an interactive admin dashboard, student management, automati
 
 ⸻
 
-# 🛠️ Tech Stack
+## 🛠️ Tech Stack
 
-Category	Technologies
-Programming Language	Python
-Backend Framework	Flask
-Computer Vision	OpenCV
-Face Recognition	Face Recognition Library
-Database	MySQL
-ORM	SQLAlchemy
-Authentication	Flask-Login
-Frontend	HTML, CSS, JavaScript
-UI Framework	Bootstrap
-Data Processing	NumPy, Pandas
-Report Generation	OpenPyXL
-Version Control	Git & GitHub
-
-⸻
-
-# 📸 Application Screenshots
-
-1. Admin Dashboard
-
-2. Student Management
-
-3. Attendance Management
-
-4. Face Recognition
-
-5. Attendance Reports
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Flask |
+| Computer Vision | OpenCV |
+| Face Recognition | Face Recognition Library |
+| Database | MySQL |
+| ORM | SQLAlchemy |
+| Authentication | Flask-Login |
+| Frontend | HTML, CSS, JavaScript |
+| UI Framework | Bootstrap |
+| Data Processing | NumPy, Pandas |
+| Report Generation | OpenPyXL |
+| Version Control | Git & GitHub |
 
 ⸻
 
-# 📂 Project Structure
+## 📸 Application Screenshots
+
+### 1. Admin Dashboard
+
+### 2. Student Management
+
+### 3. Attendance Management 
+
+### 4. Face Recognition
+
+### 5. Attendance Reports
+
+⸻
+
+## 📂 Project Structure
 
 AI-Smart-Attendance-System/
 │
@@ -83,21 +84,21 @@ AI-Smart-Attendance-System/
 
 ⸻
 
-# ⚙️ Installation & Setup
+## ⚙️ Installation & Setup
 
-1. Clone the Repository
+### 1. Clone the Repository
 
 git clone https://github.com/aayushkk1/AI-Smart-Attendance-System.git
 
-2. Navigate to Project Directory
+### 2. Navigate to Project Directory
 
 cd AI-Smart-Attendance-System
 
-3. Create Virtual Environment
+### 3. Create Virtual Environment
 
 python3 -m venv .venv
 
-4. Activate Virtual Environment
+### 4. Activate Virtual Environment
 
 For macOS / Linux:
 
@@ -107,18 +108,18 @@ For Windows:
 
 .venv\Scripts\activate
 
-5. Install Dependencies
+### 5. Install Dependencies
 
 pip install -r requirements.txt
 
-6. Configure Database
+### 6. Configure Database
 
 * Install and start MySQL.
 * Create the required database.
 * Configure database credentials in the application configuration.
 * Initialize the database tables.
 
-7. Run the Application
+### 7. Run the Application
 
 python run.py
 
@@ -128,7 +129,7 @@ http://127.0.0.1:5000
 
 ⸻
 
-# 🔄 How It Works
+## 🔄 How It Works
 
 1. Admin logs into the system.
 2. Admin registers students and enters their details.
@@ -140,7 +141,7 @@ http://127.0.0.1:5000
 
 ⸻
 
-# 🎯 Project Objectives
+## 🎯 Project Objectives
 
 * Automate the traditional attendance process.
 * Reduce manual attendance recording.
@@ -151,7 +152,7 @@ http://127.0.0.1:5000
 
 ⸻
 
-# 👨‍💻 Developed By
+## 👨‍💻 Developed By
 
 Aayush Kumar
 
