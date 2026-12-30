@@ -45,42 +45,52 @@ The system provides an interactive admin dashboard, student management, automati
 
 ### 1. Admin Dashboard
 
+![Admin Dashboard](screenshots/dashboard.png)
+
 ### 2. Student Management
 
-### 3. Attendance Management 
+![Student Management](screenshots/student-management.png)
+
+### 3. Attendance Management
+
+![Attendance Management](screenshots/attendance.png)
 
 ### 4. Face Recognition
 
+![Face Recognition](screenshots/face-recognition.png)
+
 ### 5. Attendance Reports
+
+![Attendance Reports](screenshots/attendance-reports.png)
 
 ⸻
 
 ## 📂 Project Structure
 
+```text
 AI-Smart-Attendance-System/
 │
 ├── app/
 │   ├── attendance/
 │   ├── auth/
 │   ├── face/
-│   ├── students/
 │   ├── models/
-│   ├── services/
-│   ├── utils/
-│   ├── templates/
+│   ├── reports/
+│   ├── routes/
+│   ├── students/
 │   ├── static/
-│   └── config.py
+│   │   ├── css/
+│   │   └── js/
+│   ├── templates/
+│   ├── config.py
+│   └── __init__.py
 │
-├── dataset/
-├── encodings/
-├── reports/
-├── tests/
-├── instance/
-│
-├── run.py
+├── create_admin.py
 ├── requirements.txt
+├── run.py
 ├── .gitignore
 └── README.md
+```
 
 ⸻
 
